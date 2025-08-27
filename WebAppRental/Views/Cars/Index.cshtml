@@ -1,0 +1,52 @@
+﻿@model IEnumerable<WebAppRental.Models.Car>
+
+@{
+    ViewData["Title"] = "Список автомобилей";
+}
+
+
+<div class="d-flex justify-content-between mb-3">
+    <h1>@ViewData["Title"]</h1>
+    <div>
+        <a asp-action="Create" class="btn btn-success align-self-center">+ Добавить</a>
+        <a asp-action="Upload" class="btn btn-info align-self-center ml-2">Загрузить из JSON</a>
+    </div>
+</div>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Рег. номер</th>
+            <th>Год</th>
+            <th>Мест</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var car in Model)
+        {
+            <tr>
+                <td>@car.RegistrationNumber</td>
+                <td>@car.Year</td>
+                <td>@car.PassengerCapacity</td>
+                <td>
+                    @if (car.IsAvailable)
+                    {
+                        <form asp-action="Rent" method="post">
+                            <input type="hidden" name="regNumber" value="@car.RegistrationNumber" />
+                            <button class="btn btn-success">Арендовать</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-danger">Занят</span>
+                    }
+                </td>
+            </tr>
+        }
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-info">@TempData["Message"]</div>
+        }
+    </tbody>
+</table>

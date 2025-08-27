@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Загрузка автомобилей из JSON";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Upload" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label for="jsonFile">Выберите JSON-файл:</label>
+        <input type="file" name="jsonFile" class="form-control-file" accept=".json" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Загрузить</button>
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+</form>
+
+@if (TempData["UploadMessage"] != null)
+{
+    <div class="alert alert-info mt-3">@TempData["UploadMessage"]</div>
+}
